@@ -1,0 +1,327 @@
+/* =========================================================
+   ABOUT US SECTION (Pure white background, brand tokens)
+   ========================================================= */
+.pp-about {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 104px 56px 112px;
+  background-color: #FFFFFF;
+  font-family: var(--pp-font);
+  text-align: left;
+  overflow: hidden;
+}
+
+.pp-about__container {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 64px;
+}
+
+/* =========================================================
+   BOTANICAL BRANCH DECORATIONS (Scroll-drawn)
+   ========================================================= */
+.pp-about__branch {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.pp-about__branch--top-left {
+  top: 8px;
+  left: -18px;
+  width: 340px;
+  height: auto;
+}
+
+.pp-about__branch--bottom-right {
+  bottom: 8px;
+  right: -24px;
+  width: 260px;
+  height: auto;
+  transform: rotate(180deg);
+}
+
+/* =========================================================
+   LEFT COLUMN: CONTENT
+   ========================================================= */
+.pp-about__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.pp-about__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(104, 197, 168, 0.5);
+  background-color: #FFFFFF;
+  color: #103F35;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-bottom: 22px;
+}
+
+.pp-about__label svg {
+  color: #68C5A8;
+}
+
+.pp-about__heading {
+  margin: 0 0 24px;
+  font-size: clamp(2.1rem, 3.1vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  color: #103F35;
+}
+
+.pp-about__heading-accent {
+  color: #B51F45;
+}
+
+.pp-about__description {
+  margin: 0 0 16px;
+  font-size: 18px;
+  line-height: 1.65;
+  color: #103F35;
+  font-weight: 500;
+  max-width: 560px;
+}
+
+.pp-about__supporting {
+  margin: 0 0 32px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(16, 63, 53, 0.8);
+  max-width: 540px;
+}
+
+.pp-about__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 24px;
+  border-radius: 999px;
+  background-color: #68C5A8;
+  color: #103F35;
+  font-size: 15.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(104, 197, 168, 0.28);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.pp-about__cta:hover {
+  background-color: #55b698;
+  transform: translateY(-1px);
+}
+
+.pp-about__cta-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  color: #103F35;
+}
+
+/* =========================================================
+   RIGHT COLUMN: VIDEO + FLOATING ACTIONS
+   ========================================================= */
+.pp-about__media {
+  position: relative;
+  padding: 28px 22px;
+}
+
+.pp-about__video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 36px 88px 36px 88px;
+  overflow: hidden;
+  box-shadow: 0 22px 52px rgba(16, 63, 53, 0.13);
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.pp-about.is-visible .pp-about__video-frame {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.pp-about__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Floating compact action badges */
+.pp-about__action {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 238px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  background-color: #FFFFFF;
+  box-shadow: 0 12px 30px rgba(16, 63, 53, 0.12);
+  border: 1px solid rgba(16, 63, 53, 0.08);
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s ease var(--stagger, 0ms),
+    transform 0.55s ease var(--stagger, 0ms),
+    box-shadow 0.2s ease;
+}
+
+.pp-about.is-visible .pp-about__action {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pp-about__action:hover {
+  box-shadow: 0 16px 36px rgba(16, 63, 53, 0.18);
+  transform: translateY(-2px);
+}
+
+.pp-about__action--top-left {
+  top: -6px;
+  left: -75px;
+}
+
+.pp-about__action--mid-right {
+  top: 40%;
+  right: -95px;
+}
+
+.pp-about__action--bottom-left {
+  bottom: -6px;
+  left: -100px;
+}
+
+.pp-about__action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: rgba(104, 197, 168, 0.22);
+  color: #103F35;
+  flex-shrink: 0;
+}
+
+.pp-about__action-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pp-about__action-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #103F35;
+  line-height: 1.25;
+}
+
+.pp-about__action-desc {
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(16, 63, 53, 0.78);
+}
+
+.pp-about__action-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #B51F45;
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .pp-about__video-frame,
+  .pp-about__action {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE: TABLET & MOBILE
+   ========================================================= */
+@media (max-width: 1080px) {
+  .pp-about {
+    padding: 72px 32px 84px;
+  }
+
+  .pp-about__container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .pp-about__media {
+    padding: 0;
+  }
+
+  .pp-about__actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .pp-about__action {
+    position: static;
+    width: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .pp-about {
+    padding: 56px 20px 68px;
+  }
+
+  .pp-about__branch--top-left {
+    width: 190px;
+    top: 4px;
+    left: -30px;
+  }
+
+  .pp-about__branch--bottom-right {
+    width: 160px;
+    right: -30px;
+  }
+
+  .pp-about__video-frame {
+    border-radius: 24px 48px 24px 48px;
+  }
+
+  .pp-about__actions {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

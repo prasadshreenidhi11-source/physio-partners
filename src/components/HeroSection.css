@@ -330,7 +330,7 @@
   flex-direction: column;
   justify-content: space-between;
   /* top padding clears the logo notch */
-  padding: calc(var(--logo-h) + 64px) 56px 36px;
+  padding: calc(var(--logo-h) + 40px) 56px 28px;
   background-color: var(--transparent);
 }
 
@@ -338,7 +338,7 @@
   max-width: 580px;
   margin-top: auto;
   margin-bottom: auto;
-  padding: 20px 0 32px;
+  padding: 12px 0 20px;
 }
 
 .pp-hero__badge {
@@ -357,13 +357,58 @@
 }
 
 .pp-hero__title {
+  position: relative;
   margin: 0 0 18px;
   font-family: var(--pp-font);
-  font-size: 87px;
+  font-size: 84px;
   font-weight: 800;
   line-height: 1.06;
   letter-spacing: -0.03em;
-  color: var(--pp-forest);
+  color: #68C5A8;
+}
+
+.pp-hero__title-line {
+  display: inline-block;
+}
+
+
+.pp-hero__title-rays {
+  position: absolute;
+  top: -18px;
+  left: -26px;
+  pointer-events: none;
+}
+
+.pp-hero__title-heart {
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: super;
+  pointer-events: none;
+}
+
+.pp-hero__title-accent {
+  position: relative;
+  display: block;
+  width: fit-content;
+  color: #B51F45;
+}
+
+.pp-hero__title-underline {
+  position: absolute;
+  left: 24%;
+  bottom: -6px;
+  width: 74%;
+  height: 14px;
+  pointer-events: none;
+}
+
+.pp-hero__deco-heart-right {
+  position: absolute;
+  top: 22%;
+  right: 6%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.85;
 }
 
 .pp-hero__subtitle {
@@ -394,13 +439,13 @@
 
 .pp-hero__btn--primary {
   padding: 7px 7px 7px 22px;
-  background-color: var(--pp-forest);
-  color: #ffffff;
-  box-shadow: 0 10px 24px rgba(18, 53, 44, 0.18);
+  background-color: #68C5A8;
+  color: #0c261f;
+  box-shadow: 0 10px 24px rgba(104, 197, 168, 0.28);
 }
 
 .pp-hero__btn--primary:hover {
-  background-color: var(--pp-forest-dark);
+  background-color: #55b698;
   transform: translateY(-1px);
 }
 
@@ -439,57 +484,128 @@
 }
 
 /* =========================================================
-   HIGHLIGHTS
+   NDIS FLOATING BADGE
    ========================================================= */
-.pp-hero__highlights {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  margin-top: 12px;
-}
-
-.pp-highlight {
+.pp-hero__ndis-badge {
+  align-self: flex-end;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 18px 10px 10px;
+  gap: 10px;
+  padding: 6px 16px 6px 8px;
+  margin-bottom: 14px;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(18, 53, 44, 0.12);
-  box-shadow: 0 8px 20px rgba(18, 53, 44, 0.08);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px rgba(16, 63, 53, 0.1);
 }
 
-.pp-highlight__circle {
+.pp-hero__ndis-img {
+  display: block;
+  width: 44px;
+  height: auto;
+  object-fit: contain;
+}
+
+.pp-hero__ndis-text {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #103F35;
+}
+
+/* =========================================================
+   STATISTICS PANEL (OVERLAPPING LOWER HERO)
+   ========================================================= */
+.pp-stats {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--pp-font);
+}
+
+.pp-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(16, 63, 53, 0.1);
+  overflow: hidden;
+}
+
+.pp-stat {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: left;
+  padding: 24px 20px;
+}
+
+.pp-stat + .pp-stat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 1px;
+  background-color: rgba(16, 63, 53, 0.1);
+}
+
+.pp-stat__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background-color: var(--pp-forest);
-  color: #ffffff;
   flex-shrink: 0;
 }
 
-.pp-highlight__text {
+.pp-stat--sage .pp-stat__icon {
+  background-color: rgba(104, 197, 168, 0.24);
+  color: #103F35;
+}
+
+.pp-stat--teal .pp-stat__icon {
+  background-color: #D9F0EE;
+  color: #14635E;
+}
+
+.pp-stat--coral .pp-stat__icon {
+  background-color: #FDE4DC;
+  color: #D95B38;
+}
+
+.pp-stat--gold .pp-stat__icon {
+  background-color: #FEF0CA;
+  color: #A67312;
+}
+
+.pp-stat__body {
   display: flex;
   flex-direction: column;
-  line-height: 1.25;
 }
 
-.pp-highlight__title {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--pp-forest);
+.pp-stat__value {
+  font-size: clamp(1.65rem, 2.2vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #103F35;
+  margin-bottom: 4px;
 }
 
-.pp-highlight__desc {
-  font-size: 12px;
+.pp-stat__label {
+  margin: 0;
+  font-size: 13px;
   font-weight: 500;
+  line-height: 1.35;
   color: var(--pp-text-body);
+  max-width: 155px;
 }
 
 /* =========================================================
@@ -513,6 +629,10 @@
 
   .pp-hero__title { font-size: 64px; }
   .pp-hero__content-layer { padding: calc(var(--logo-h) + 56px) 32px 32px; }
+
+  .pp-stats__grid { grid-template-columns: repeat(2, 1fr); }
+  .pp-stat { justify-content: flex-start; padding: 20px 24px; }
+  .pp-stat + .pp-stat::before { display: none; }
 }
 
 @media (max-width: 640px) {
@@ -533,8 +653,224 @@
   }
 
   .pp-hero__title { font-size: 44px; }
+  .pp-hero__title-rays,
+  .pp-hero__title-heart,
+  .pp-hero__deco-heart-right { display: none; }
   .pp-hero__content-layer { padding: calc(var(--logo-h) + 44px) 20px 24px; }
 
-  .pp-hero__highlights { flex-direction: column; align-items: stretch; gap: 10px; }
-  .pp-highlight { width: 100%; box-sizing: border-box; }
+  .pp-hero__ndis-badge {
+    align-self: flex-start;
+    margin-top: 14px;
+    margin-bottom: 14px;
+    padding: 8px 12px;
+  }
+
+  .pp-hero__ndis-img {
+    width: 38px;
+  }
+
+  .pp-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 18px 14px;
+  }
+  .pp-stat__icon { width: 40px; height: 40px; }
+  .pp-stat__label { font-size: 12.5px; }
+}
+
+/* =========================================
+   PHYSIO PARTNERS — BRAND COLOUR UPDATE
+========================================= */
+
+:root {
+  --pp-mint: #68C5A8;
+  --pp-burgundy: #B51F45;
+
+  /* Keep dark colours for readable text */
+  --pp-forest: #12352c;
+  --pp-forest-dark: #0c261f;
+}
+
+/* =========================================
+   HERO BADGE
+========================================= */
+
+.pp-hero__badge {
+  border-color: rgba(104, 197, 168, 0.35);
+}
+
+.pp-hero__badge svg {
+  color: var(--pp-mint);
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.pp-hero__title {
+  color: #103F35;
+}
+
+.pp-hero__title-heart svg path {
+  stroke: var(--pp-burgundy);
+}
+
+.pp-hero__title-accent {
+  color: var(--pp-burgundy);
+}
+
+.pp-hero__title-underline path {
+  stroke: var(--pp-burgundy);
+}
+
+/* =========================================
+   DECORATIVE HEART
+========================================= */
+
+.pp-hero__deco-heart-right path {
+  stroke: var(--pp-mint);
+}
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+.pp-hero__btn--primary {
+  background: var(--pp-mint);
+  color: #103F35;
+  box-shadow: 0 10px 24px rgba(104, 197, 168, 0.25);
+}
+
+.pp-hero__btn--primary:hover {
+  background: #58B99B;
+  color: #103F35;
+}
+
+.pp-hero__btn-circle {
+  color: #103F35;
+}
+
+/* =========================================
+   SECONDARY BUTTON
+========================================= */
+
+.pp-hero__btn--secondary {
+  border-color: rgba(104, 197, 168, 0.45);
+}
+
+.pp-hero__btn--secondary:hover {
+  border-color: var(--pp-mint);
+}
+
+.pp-hero__play-icon {
+  border-color: var(--pp-mint);
+  color: #103F35;
+}
+
+/* =========================================
+   NDIS BADGE
+========================================= */
+
+.pp-hero__ndis-badge {
+  padding: 5px 14px 5px 7px;
+  gap: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 24px rgba(16, 63, 53, 0.12);
+  border: 1px solid rgba(104, 197, 168, 0.2);
+}
+
+.pp-hero__ndis-img {
+  width: 38px;
+  height: auto;
+  max-height: 42px;
+  object-fit: contain;
+}
+
+.pp-hero__ndis-text {
+  color: #103F35;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================================
+   STATISTICS ICONS
+========================================= */
+
+.pp-stat--sage .pp-stat__icon {
+  background: rgba(104, 197, 168, 0.24);
+  color: #246B55;
+}
+
+.pp-stat--teal .pp-stat__icon {
+  background: rgba(104, 197, 168, 0.18);
+  color: #246B55;
+}
+
+.pp-stat--coral .pp-stat__icon {
+  background: rgba(181, 31, 69, 0.11);
+  color: var(--pp-burgundy);
+}
+
+.pp-stat--gold .pp-stat__icon {
+  background: #FEF0CA;
+  color: #A67312;
+}
+
+/* Keep statistic numbers readable */
+.pp-stat__value {
+  color: #103F35;
+}
+
+/* =========================================
+   HEADER ACCENT COLOURS
+========================================= */
+
+.pp-header__nav-link.is-active {
+  background: var(--pp-mint);
+  color: #103F35;
+}
+
+.pp-header__nav-link:hover {
+  background-color: rgba(104, 197, 168, 0.16);
+}
+
+.pp-header__contact-btn {
+  background: var(--pp-mint);
+  color: #103F35;
+}
+
+.pp-header__contact-btn:hover {
+  background: #58B99B;
+  color: #103F35;
+}
+
+.pp-header__contact-icon {
+  color: #103F35;
+}
+
+.pp-header__menu-bar {
+  background: var(--pp-mint);
+}
+
+/* =========================================
+   MOBILE NDIS BADGE
+========================================= */
+
+@media (max-width: 640px) {
+  .pp-hero__ndis-badge {
+    align-self: flex-start;
+    padding: 5px 11px 5px 7px;
+    margin-top: 12px;
+  }
+
+  .pp-hero__ndis-img {
+    width: 34px;
+    max-height: 38px;
+  }
+
+  .pp-hero__ndis-text {
+    font-size: 11px;
+  }
 }
